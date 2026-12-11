@@ -1,0 +1,7 @@
+{
+  "INFO": {
+    "prefix": "info",
+    "body": ["::: info INFO", "", ":::"],
+    "description": "Insert a info"
+  }
+}

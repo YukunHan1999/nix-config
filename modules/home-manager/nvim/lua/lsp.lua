@@ -1,0 +1,23 @@
+-- lua/lsp.lua
+vim.api.nvim_create_autocmd('LspAttach', {
+    callback = function(args)
+        local opts = { buffer = args.buf }
+        -- ===== 跳转到定义 =====
+        vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+        vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
+        vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+        vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
+        vim.keymap.set("n", "gc", vim.lsp.buf.type_definition, opts)
+        vim.keymap.set('n', 'gk', vim.lsp.buf.hover, opts)
+
+        vim.keymap.set('n', 'ga', vim.lsp.buf.code_action, opts)
+
+        -- ===== 其他功能 =====
+        vim.keymap.set("n", "<leader>f", "<Cmd>lua vim.lsp.buf.format()<CR>", opts)
+        -- 开启 0.12 的参数提示
+        local client = vim.lsp.get_client_by_id(args.data.client_id)
+        if client and client.server_capabilities.inlayHintProvider then
+            vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+        end
+    end,
+})
